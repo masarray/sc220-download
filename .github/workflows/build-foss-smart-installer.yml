@@ -1,0 +1,66 @@
+name: SC220 v0.1.3 FOSS smart installer
+on:
+  push:
+    branches: [release/v0.1.3-foss-smart-installer]
+    paths: ['.github/workflows/build-foss-smart-installer.yml']
+permissions:
+  contents: read
+concurrency:
+  group: sc220-foss-smart-installer-013
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: windows-2022
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Stage immutable host, sibling VST3 and corresponding source
+        shell: pwsh
+        run: |
+          python installer-foss/stage_sc220_sibling_vst3.py --self-test
+          if ($LASTEXITCODE -ne 0) { throw 'Staging self-test failed' }
+          python installer-foss/prepare.py
+          if ($LASTEXITCODE -ne 0) { throw 'Source/payload staging failed' }
+      - name: Compile and qualify smart installer
+        shell: pwsh
+        run: pwsh -NoProfile -File installer-foss/build.ps1
+      - name: Add exact installer source and complete checksums
+        shell: pwsh
+        run: |
+          git archive --format=zip --output=dist/SC220-installer-build-source.zip HEAD installer-foss .github/workflows/build-foss-smart-installer.yml RELEASE_NOTES_v0.1.3.md
+          if ($LASTEXITCODE -ne 0) { throw 'Installer source archive failed' }
+          $files=@(Get-ChildItem dist -File | Sort-Object Name)
+          $files | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant()+'  '+$_.Name } | Set-Content dist/SHA256SUMS.txt -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SC220-v0.1.3-qualified-smart-installer
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+  publish:
+    needs: qualify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: masarray/sc220-download
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: SC220-v0.1.3-qualified-smart-installer
+          path: dist
+      - name: Validate and publish public candidate
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum -c SHA256SUMS.txt
+          test "$(find . -maxdepth 1 -name '*-source.zip' | wc -l)" -eq 8
+          jq -e '.source_commit == "e6a864c0287239e6149f90f31b2f074776762c63" and .plugin_host_smoke and .installed_payload_hashes and .uninstall_smoke' SC220-Live-v0.1.3-Setup-win-x64.manifest.json
+          if gh release view v0.1.3 --repo "$GH_REPO" >/dev/null 2>&1; then echo 'Existing release; refuse overwrite'; exit 1; fi
+          gh release create v0.1.3 ./* --repo "$GH_REPO" --target "${GITHUB_SHA}" --title 'SC220 Live v0.1.3 FOSS Smart Installer' --notes 'Owner-tested host, bundled ArSonEQ/Comp/Verb AGPL VST3, optional standard VB-Audio VB-CABLE donationware, verified Microsoft runtime. No ASK-P native VST bundle or activation. Windows install/uninstall and VST3 smoke verified; new installer/driver physical field test pending. All corresponding source and checksums included.' --prerelease --draft
+          gh release view v0.1.3 --repo "$GH_REPO" --json isDraft,isPrerelease,assets | jq -e '.isDraft and .isPrerelease and ([.assets[].size > 0] | all)'
+          gh release edit v0.1.3 --repo "$GH_REPO" --draft=false
+          gh release view v0.1.3 --repo "$GH_REPO" --json url,isDraft,isPrerelease,assets | jq -e '(.isDraft | not) and .isPrerelease and ([.assets[].name] | index("SC220-Live-v0.1.3-Setup-win-x64.exe") != null)'
