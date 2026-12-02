@@ -188,7 +188,7 @@ def sync_download_page(path_str: str, language: str, r: dict) -> None:
             f'    <span class="guide-eyebrow">RILIS TERBARU {r["tag"]}</span>\n'
             '    <h2>Versi terbaru, installer terverifikasi, dan catatan perubahan resmi.</h2>\n'
             f'    <p>Halaman download ini selalu mengikuti metadata release stabil terbaru. Detail perubahan {r["tag"]}, instalasi, integritas file, dan catatan teknis tersedia pada catatan rilis resmi.</p>\n'
-            f'    <p><a href="../{r["notes_name"]}">Baca catatan rilis {r["tag"]} lengkap →</a></p>\n'
+            f'    <p><a href="https://github.com/masarray/sc220-download/blob/main/{r["notes_name"]}">Baca catatan rilis {r["tag"]} lengkap →</a></p>\n'
             '  </div>\n</section>'
         )
         pattern = r'<section class="article-section alt" id="baru">.*?</section>'
@@ -199,7 +199,7 @@ def sync_download_page(path_str: str, language: str, r: dict) -> None:
             f'    <span class="guide-eyebrow">LATEST RELEASE {r["tag"]}</span>\n'
             '    <h2>The current verified build and its official change notes.</h2>\n'
             f'    <p>This download page follows the latest stable release metadata automatically. Full {r["tag"]} changes, installation notes, file integrity details, and technical notes are available in the official release notes.</p>\n'
-            f'    <p><a href="../../{r["notes_name"]}">Read the complete {r["tag"]} release notes →</a></p>\n'
+            f'    <p><a href="https://github.com/masarray/sc220-download/blob/main/{r["notes_name"]}">Read the complete {r["tag"]} release notes →</a></p>\n'
             '  </div>\n</section>'
         )
         pattern = r'<section class="article-section alt" id="new">.*?</section>'

@@ -119,4 +119,16 @@ curl --fail --location --silent --show-error --head \
   --connect-timeout 10 --max-time 30 \
   "$source_download" >/dev/null
 
+# Verify screenshot bytes, not merely content type or URL (cache/deployment drift).
+if [[ -f assets/screenshot/provenance.json ]]; then
+  fetch "/assets/screenshot/provenance.json" "$TMP_DIR/screenshot-provenance.json"
+  cmp assets/screenshot/provenance.json "$TMP_DIR/screenshot-provenance.json"
+  fetch "/assets/screenshot/SC220-Dual-Mono.webp" "$TMP_DIR/SC220-Dual-Mono.webp"
+  for file in Screenshot.webp SC220-Dual-Mono.webp; do
+    expected="$(jq -r --arg file "$file" '.images[] | select(.file == $file) | .webp_sha256' assets/screenshot/provenance.json)"
+    [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+    printf '%s  %s\n' "$expected" "$TMP_DIR/$file" | sha256sum -c -
+  done
+fi
+
 echo "Production release contract passed for ${source_product} ${tag}: metadata, download URLs, checksum, Screenshot.webp, canonical SEO, and installer reachability are live."

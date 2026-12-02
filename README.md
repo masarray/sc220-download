@@ -19,6 +19,8 @@
   </a>
 </p>
 
+*Actual native offline screenshot of the v0.1.3 console (1600 × 900), with no live audio or loaded external FX. [Dual Mono](assets/screenshot/SC220-Dual-Mono.webp) · [Capture provenance](assets/screenshot/provenance.json) · [CI](https://github.com/masarray/sc220-live/actions/runs/46822944536).*
+
 ## What is SC220 Live?
 
 SC220 Live is a native Windows audio application that brings a practical live-streaming signal path into one clear workspace. It combines audio from **Recording Tech SC220** and Windows playback, applies **optional external Smart Enhancer** processing, provides metering and level control, and sends the finished programme to streaming software through a compatible Windows audio route.
@@ -47,13 +49,15 @@ See [RELEASE_NOTES_v0.1.3.md](RELEASE_NOTES_v0.1.3.md) for the latest changes, i
 
 ## Core capabilities
 
-- Mix Recording Tech SC220 input and Windows/PC audio independently.
+- Mix audio-interface microphone and Windows/PC music independently; ASIO/WASAPI, stereo or dual-mono input.
 - Shape sound with bundled AGPL VST3 EQ, compressor and reverb; Smart Enhancer needs a separately installed compatible ArSonKuPik.
-- Monitor input, output, peak, loudness, and stereo activity before going live.
+- Six VST3 insert slots, input/output peak and loudness metering, independent AUX monitor (Program / Music Cue), and session recovery.
 - Apply automatic ducking so PC audio lowers while the host speaks.
 - Route the finished mix to OBS Studio or TikTok Live Studio.
 - Use all host controls without activation or expiry. Includes ArSonEQ, ArSonComp and ArSonVerb.
 - Download versioned Windows installers with SHA-256 verification and manifest files.
+
+The installer includes the verified Microsoft VC++ x64 runtime and optional VB-CABLE donationware. Clean install/uninstall and all three sibling host smoke tests passed; owner tested the host physically. Physical installer upgrade and optional driver installation remain unverified.
 
 ## Signal flow
 

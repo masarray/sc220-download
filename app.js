@@ -288,7 +288,7 @@
     const featureHeading = document.querySelector("#fitur .section-heading h2, #features .section-heading h2");
     const featureLead = document.querySelector("#fitur .section-heading > p, #features .section-heading > p");
     if (featureHeading) featureHeading.textContent = isEnglish ? "The controls you actually need, explained one at a time." : "Kontrol yang sering dipakai, dijelaskan satu per satu.";
-    if (featureLead) featureLead.textContent = isEnglish ? "Choose a topic and the screenshot follows it. No guessing which caption belongs to which part of the app." : "Pilih topiknya, lalu gambar akan mengikuti. Jadi tidak perlu menebak caption mana yang sedang menjelaskan bagian tertentu.";
+    if (featureLead) featureLead.textContent = isEnglish ? "Explore the actual v0.1.3 console and its audio workflow. The images are native offline captures." : "Jelajahi console asli v0.1.3 dan alur audionya. Gambar berasal dari capture native offline.";
 
     const trustTitle = document.querySelector(".trust-copy h2");
     const trustBody = document.querySelector(".trust-copy > p:not(.eyebrow)");

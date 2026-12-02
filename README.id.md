@@ -18,9 +18,11 @@
   </a>
 </p>
 
+*Screenshot native offline console v0.1.3 (1600 × 900), tanpa audio live atau FX eksternal aktif. [Dual Mono](assets/screenshot/SC220-Dual-Mono.webp) · [Provenance capture](assets/screenshot/provenance.json) · [CI](https://github.com/masarray/sc220-live/actions/runs/46822944536).*
+
 ## Apa itu SC220 Live?
 
-SC220 Live adalah aplikasi audio native Windows yang menyatukan jalur live streaming ke dalam satu workspace yang jelas. Aplikasi ini menggabungkan audio dari **Recording Tech SC220** dan playback Windows, memprosesnya melalui **optional external Smart Enhancer**, menyediakan meter serta kontrol level, lalu mengirim hasil mix menuju aplikasi streaming melalui jalur audio Windows yang kompatibel.
+SC220 Live adalah aplikasi audio native Windows yang menyatukan jalur live streaming ke dalam satu workspace yang jelas. Aplikasi ini menggabungkan audio dari **Recording Tech SC220** dan playback Windows, memprosesnya dengan **VST3 EQ, compressor dan reverb** serta Smart Enhancer eksternal opsional, menyediakan meter serta kontrol level, lalu mengirim hasil mix menuju aplikasi streaming melalui jalur audio Windows yang kompatibel.
 
 SC220 Live ditujukan untuk kreator, pengguna karaoke, pengajar, musisi, reviewer, dan host live yang membutuhkan cara lebih mudah untuk menyiapkan audio bersih menuju **OBS Studio** atau **TikTok Live Studio**.
 
@@ -46,13 +48,15 @@ Lihat [RELEASE_NOTES_v0.1.3.md](RELEASE_NOTES_v0.1.3.md) untuk perubahan, instal
 
 ## Kemampuan utama
 
-- Menggabungkan input Recording Tech SC220 dan audio Windows/PC secara independen.
+- Mix mikrofon audio interface dan musik Windows/PC secara independen; ASIO/WASAPI, input stereo atau dual mono.
 - Bentuk karakter suara dengan VST3 EQ, compressor dan reverb AGPL; Smart Enhancer memerlukan ArSonKuPik kompatibel terpisah.
-- Memantau input, output, peak, loudness, dan aktivitas stereo sebelum live.
+- Enam slot insert VST3, peak/loudness meter input-output, AUX monitor independen (Program / Music Cue), dan session recovery.
 - Menurunkan audio PC secara otomatis ketika host berbicara melalui fungsi ducking.
 - Mengirim hasil akhir menuju OBS Studio atau TikTok Live Studio.
 - Semua kontrol host tersedia tanpa aktivasi dan kedaluwarsa. Termasuk ArSonEQ, ArSonComp dan ArSonVerb.
 - Menyediakan installer Windows versioned dengan SHA-256 dan manifest verifikasi.
+
+Installer menyertakan Microsoft VC++ x64 Runtime terverifikasi dan VB-CABLE donationware opsional. Clean install/uninstall dan host smoke test ketiga sibling lulus; host telah diuji fisik oleh pemilik. Upgrade installer fisik dan instalasi driver opsional belum diverifikasi.
 
 ## Alur sinyal
 
