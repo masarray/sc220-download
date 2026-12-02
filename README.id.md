@@ -29,20 +29,20 @@ SC220 Live ditujukan untuk kreator, pengguna karaoke, pengajar, musisi, reviewer
 
 ## Rilis stabil saat ini
 
-**SC220 Live v0.1.2** — diterbitkan **14 Agustus 2026** untuk Windows 10/11 x64.
+**SC220 Live v0.1.3** — diterbitkan **2 Desember 2026** untuk Windows 10/11 x64.
 
 | Item | Rilis saat ini |
 |---|---|
 | Halaman download resmi | [sc220.pages.dev/download](https://sc220.pages.dev/download/) |
-| Installer Windows | [SC220-Live-v0.1.2-Setup-win-x64.exe](https://github.com/masarray/sc220-download/releases/download/v0.1.2/SC220-Live-v0.1.2-Setup-win-x64.exe) |
-| Ukuran installer | Lihat metadata asset pada [GitHub Release v0.1.2](https://github.com/masarray/sc220-download/releases/tag/v0.1.2) |
-| Catatan rilis | [RELEASE_NOTES_v0.1.2.md](RELEASE_NOTES_v0.1.2.md) |
+| Installer Windows | [SC220-Live-v0.1.3-Setup-win-x64.exe](https://github.com/masarray/sc220-download/releases/download/v0.1.3/SC220-Live-v0.1.3-Setup-win-x64.exe) |
+| Ukuran installer | Lihat metadata asset pada [GitHub Release v0.1.3](https://github.com/masarray/sc220-download/releases/tag/v0.1.3) |
+| Catatan rilis | [RELEASE_NOTES_v0.1.3.md](RELEASE_NOTES_v0.1.3.md) |
 | Metadata machine-readable | [latest.json](latest.json) |
-| GitHub Release | [v0.1.2](https://github.com/masarray/sc220-download/releases/tag/v0.1.2) |
+| GitHub Release | [v0.1.3](https://github.com/masarray/sc220-download/releases/tag/v0.1.3) |
 
-### Yang baru di v0.1.2
+### Yang baru di v0.1.3
 
-Lihat [RELEASE_NOTES_v0.1.2.md](RELEASE_NOTES_v0.1.2.md) untuk perubahan, instalasi, dan detail integritas release terbaru.
+Lihat [RELEASE_NOTES_v0.1.3.md](RELEASE_NOTES_v0.1.3.md) untuk perubahan, instalasi, dan detail integritas release terbaru.
 
 ## Kemampuan utama
 
@@ -74,13 +74,13 @@ SC220 Live **bukan** software kontrol Recording Tech KTV Pro K500. Penjelasan pe
 SHA-256 installer saat ini:
 
 ```text
-ba6c61617d8c796dd953234e50f6d2e179c5efbe5e281892da7e7ba977e55693
+1883e9304ffb6bd05605f06b4524ceae5a28a71c6ea5dcec556cce53c3304167
 ```
 
 Jalankan di Windows PowerShell:
 
 ```powershell
-Get-FileHash .\SC220-Live-v0.1.2-Setup-win-x64.exe -Algorithm SHA256
+Get-FileHash .\SC220-Live-v0.1.3-Setup-win-x64.exe -Algorithm SHA256
 ```
 
 Hasilnya harus sama persis dengan checksum yang dipublikasikan. Release juga menyediakan file `.sha256` dan manifest supply-chain.
@@ -151,6 +151,6 @@ SC220 Live dikelola oleh MasArray / Recording Tech. Windows, OBS Studio, TikTok,
 ---
 
 <div align="center">
-  <strong>SC220 Live v0.1.2</strong><br>
+  <strong>SC220 Live v0.1.3</strong><br>
   Routing bersih. Kontrol jelas. Siap siaran.
 </div>

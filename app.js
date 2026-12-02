@@ -2,10 +2,10 @@
   "use strict";
 
   const fallback = {
-    version: "0.1.2",
-    published: "2026-08-14",
-    download: "https://github.com/masarray/sc220-download/releases/download/v0.1.2/SC220-Live-v0.1.2-Setup-win-x64.exe",
-    sha256: "ba6c61617d8c796dd953234e50f6d2e179c5efbe5e281892da7e7ba977e55693"
+    version: "0.1.3",
+    published: "2026-12-02",
+    download: "https://github.com/masarray/sc220-download/releases/download/v0.1.3/SC220-Live-v0.1.3-Setup-win-x64.exe",
+    sha256: "1883e9304ffb6bd05605f06b4524ceae5a28a71c6ea5dcec556cce53c3304167"
   };
 
   const html = document.documentElement;
