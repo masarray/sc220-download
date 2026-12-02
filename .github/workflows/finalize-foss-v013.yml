@@ -1,0 +1,55 @@
+name: Finalize SC220 v0.1.3 production release
+on:
+  push:
+    branches: [release/v0.1.3-foss-smart-installer]
+    paths: ['.github/workflows/finalize-foss-v013.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: sc220-foss-v013-finalize
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: masarray/sc220-download
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify published package, source identity and qualification
+        run: |
+          set -euo pipefail
+          gh api repos/$GH_REPO/actions/runs/46827161520 | jq -e '.head_sha == "4a55b8d5934efa7a10ed9bee58f65d4fdfd30566" and .conclusion == "success"'
+          gh api repos/$GH_REPO/git/ref/tags/v0.1.3 | jq -e '.object.sha == "4a55b8d5934efa7a10ed9bee58f65d4fdfd30566"'
+          gh api repos/$GH_REPO/releases/tags/v0.1.3 > /tmp/release.json
+          jq -e '(.draft | not) and .prerelease and (.assets | length == 16) and any(.assets[]; .name == "SC220-Live-v0.1.3-Setup-win-x64.exe" and .digest == "sha256:1883e9304ffb6bd05605f06b4524ceae5a28a71c6ea5dcec556cce53c3304167")' /tmp/release.json
+          test "$(gh api repos/$GH_REPO/releases/latest --jq .tag_name)" = v0.1.2
+          test "$(gh api repos/$GH_REPO/git/ref/heads/main --jq .object.sha)" = "3e4ce66db05a36d647b1d19c0e5b4afa522b0129"
+      - name: Synchronize production metadata and validate site
+        run: |
+          set -euo pipefail
+          date="$(jq -r '.published_at[0:10]' /tmp/release.json)"
+          url=https://github.com/masarray/sc220-download/releases/download/v0.1.3/SC220-Live-v0.1.3-Setup-win-x64.exe
+          jq -n --arg published "$date" --arg download "$url" '{product:"SC220 Live",version:"0.1.3",published:$published,platform:"windows-x64",status:"stable",download:$download,sha256:"1883e9304ffb6bd05605f06b4524ceae5a28a71c6ea5dcec556cce53c3304167",checksum:($download+".sha256"),manifest:($download+".manifest.json"),source_commit:"e6a864c0287239e6149f90f31b2f074776762c63",smart_installer:true,vc_runtime_bundled:true,vb_cable_optional:true,license:"AGPL-3.0-only",source_repository:"https://github.com/masarray/sc220-live",siblings:["ArSonEQ","ArSonComp","ArSonVerb"]}' > latest.json
+          python3 scripts/sync-release-metadata.py
+          node --check app.js
+          git diff --check
+          for target in cloudflare github; do bash scripts/build-static-site.sh "$target"; done
+          for f in index.html en/index.html download/index.html en/download/index.html README.md README.id.md app.js; do
+            grep -Fq "$url" "$f"
+            if grep -Ei '365 (hari|days)|License Activation|full-control activation|SC220 Live (is|adalah) (aplikasi )?proprietary' "$f"; then echo "Legacy licensing claim: $f"; exit 1; fi
+          done
+          bash -n scripts/manage-production-release.sh
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add latest.json index.html en/index.html download/index.html en/download/index.html README.md README.id.md app.js scripts/build-static-site.sh
+          git commit -m 'site: synchronize qualified FOSS v0.1.3 release'
+          git push origin HEAD:main
+          exact="$(git rev-parse HEAD)"
+          test "$(gh api repos/$GH_REPO/git/ref/heads/main --jq .object.sha)" = "$exact"
+          gh workflow run deploy-after-release-sync.yml --repo "$GH_REPO" --ref main -f source_ref="$exact" -f release_gate=true
+          echo "Production gate dispatched for $exact; promotion only after both deployment gates pass."

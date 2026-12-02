@@ -22,6 +22,7 @@ rsync -a \
   --exclude '.github/' \
   --exclude 'dist/' \
   --exclude 'scripts/' \
+  --exclude 'installer-foss/' \
   --exclude '*.md' \
   ./ dist/
 

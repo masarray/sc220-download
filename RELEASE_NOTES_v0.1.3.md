@@ -1,3 +1,6 @@
 # SC220 Live v0.1.3 — FOSS smart installer candidate
 
 Owner-tested host from e6a864c0287239e6149f90f31b2f074776762c63, GNU AGPL-3.0-only. Bundled separately licensed AGPL VST3: ArSonEQ 0.1.0-M3.1 engineering, ArSonComp 0.2.0, ArSonVerb 1.0.1. Optional standard VB-CABLE donationware and Microsoft VC++ x64 runtime are separate components. Smart Enhancer requires separately installed compatible ArSonKuPik, not included. No payment or activation. Automated installer and VST smoke qualification required before publication. New installer physical qualification and optional driver installation remain separate. Complete corresponding source and checksums accompany installer.
+
+## Verified distribution
+Windows qualification and publication completed successfully: https://github.com/masarray/sc220-download/actions/runs/46827161520. Exact installer SHA-256: 1883e9304ffb6bd05605f06b4524ceae5a28a71c6ea5dcec556cce53c3304167. Clean silent installation, all installed payload hashes, VST3 host smoke before and after installation and uninstall passed. The owner reported physical test of the host, not the new installer or driver installation. The package is unsigned; verify SHA-256. All release assets are public at https://github.com/masarray/sc220-download/releases/tag/v0.1.3.

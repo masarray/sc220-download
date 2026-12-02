@@ -21,12 +21,12 @@
 
 ## What is SC220 Live?
 
-SC220 Live is a native Windows audio application that brings a practical live-streaming signal path into one clear workspace. It combines audio from **Recording Tech SC220** and Windows playback, applies **ASK-P Signature** processing, provides metering and level control, and sends the finished programme to streaming software through a compatible Windows audio route.
+SC220 Live is a native Windows audio application that brings a practical live-streaming signal path into one clear workspace. It combines audio from **Recording Tech SC220** and Windows playback, applies **optional external Smart Enhancer** processing, provides metering and level control, and sends the finished programme to streaming software through a compatible Windows audio route.
 
 It is intended for creators, karaoke users, educators, musicians, reviewers, and live hosts who want a simpler way to prepare clean audio for **OBS Studio** or **TikTok Live Studio**.
 
 > [!IMPORTANT]
-> This repository is the official public distribution and documentation surface. Application source code, proprietary DSP source, signing material, private build infrastructure, and credentials are maintained separately and are not published here.
+> Official distribution of the AGPL-3.0-only host. [Public application source](https://github.com/masarray/sc220-live); exact corresponding source and separately licensed sibling VST3 sources accompany release v0.1.3. No activation, purchase or expiry.
 
 ## Current stable release
 
@@ -48,11 +48,11 @@ See [RELEASE_NOTES_v0.1.2.md](RELEASE_NOTES_v0.1.2.md) for the latest changes, i
 ## Core capabilities
 
 - Mix Recording Tech SC220 input and Windows/PC audio independently.
-- Shape the final sound with ASK-P Signature processing.
+- Shape sound with bundled AGPL VST3 EQ, compressor and reverb; Smart Enhancer needs a separately installed compatible ArSonKuPik.
 - Monitor input, output, peak, loudness, and stereo activity before going live.
 - Apply automatic ducking so PC audio lowers while the host speaks.
 - Route the finished mix to OBS Studio or TikTok Live Studio.
-- Keep core audio controls available after the 365-day full-control period.
+- Use all host controls without activation or expiry. Includes ArSonEQ, ArSonComp and ArSonVerb.
 - Download versioned Windows installers with SHA-256 verification and manifest files.
 
 ## Signal flow
@@ -63,7 +63,7 @@ flowchart LR
     K[Optional karaoke processor] --> B
     C[Windows / PC audio] --> D[SC220 Live]
     B --> D
-    D --> E[ASK-P Signature + meters + ducking]
+    D --> E[VST3 FX + meters + ducking]
     E --> F[Virtual audio output]
     F --> G[OBS Studio / TikTok Live Studio]
 ```
@@ -120,8 +120,8 @@ This public repository contains:
 
 It does **not** contain:
 
-- Application source code or debug symbols.
-- Proprietary DSP implementation source.
+- Debug symbols (public application source is linked above).
+- Separately licensed proprietary ArSonKuPik implementation (not bundled).
 - API credentials, signing keys, certificates, or secrets.
 - Private CI/CD and release infrastructure.
 

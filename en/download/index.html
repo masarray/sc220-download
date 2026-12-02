@@ -58,13 +58,13 @@
         "isAccessibleForFree":true,
         "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock","url":"https://masarray.github.io/sc220-download/en/download/"},
         "publisher":{"@type":"Organization","name":"MasArray","url":"https://github.com/masarray"},
-        "description":"A Windows application that combines Recording Tech SC220 input and PC audio, adds metering, ducking, ASK-P Signature processing, and routes the finished mix to OBS or TikTok Live Studio."
+        "description":"A Windows application that combines Recording Tech SC220 input and PC audio, adds metering, ducking, optional external Smart Enhancer processing, and routes the finished mix to OBS or TikTok Live Studio."
       },
       {
         "@type":"FAQPage",
         "mainEntity":[
           {"@type":"Question","name":"Where is the official SC220 Live download?","acceptedAnswer":{"@type":"Answer","text":"Use the SC220 Live download page or GitHub Releases at masarray/sc220-download. Avoid repackaged installers from unverifiable file-sharing sites."}},
-          {"@type":"Question","name":"Is SC220 Live free to download?","acceptedAnswer":{"@type":"Answer","text":"The SC220 Live installer can be downloaded without a credit card. Full creative control is available for 365 days; core audio functions continue after that period."}},
+          {"@type":"Question","name":"Is SC220 Live free to download?","acceptedAnswer":{"@type":"Answer","text":"The SC220 Live installer can be downloaded without a credit card. Free and open source under GNU AGPL-3.0-only. All host controls are available without activation or expiry. ArSonEQ, ArSonComp and ArSonVerb are included; Smart Enhancer requires a separately installed compatible ArSonKuPik plugin."}},
           {"@type":"Question","name":"Is SC220 Live a Recording Tech SC220 driver?","acceptedAnswer":{"@type":"Answer","text":"No. SC220 Live is a Windows audio mixing and routing application. A device driver, if required by a specific hardware revision, is a separate component."}},
           {"@type":"Question","name":"How can I verify the SC220 Live installer?","acceptedAnswer":{"@type":"Answer","text":"Calculate the installer's SHA-256 value and compare it with the checksum published on the download page or GitHub Release."}}
         ]
@@ -109,7 +109,7 @@
   <div class="article-shell">
     <span class="guide-eyebrow">OFFICIAL DOWNLOAD</span>
     <h2>One installer source you can verify.</h2>
-    <p>SC220 Live combines Recording Tech SC220 input and PC playback, applies ASK-P Signature processing, metering and automatic ducking, then routes the final audio to OBS Studio or TikTok Live Studio.</p>
+    <p>SC220 Live combines Recording Tech SC220 input and PC playback, applies optional external Smart Enhancer processing, metering and automatic ducking, then routes the final audio to OBS Studio or TikTok Live Studio.</p>
     <div class="comparison-wrap"><table class="comparison"><thead><tr><th>Item</th><th>Information</th></tr></thead><tbody>
       <tr><td>Stable version</td><td><strong data-version>v0.1.2</strong></td></tr>
       <tr><td>Platform</td><td>Windows 10 / Windows 11, 64-bit</td></tr>
@@ -117,6 +117,7 @@
       <tr><td>Installer size</td><td>See asset metadata on the GitHub Release</td></tr>
       <tr><td>Published</td><td><span data-published>August 14, 2026</span></td></tr>
       <tr><td>Source</td><td><a href="https://github.com/masarray/sc220-download/releases/tag/v0.1.2">GitHub Release v0.1.2</a></td></tr>
+      <tr><td>Source code and license</td><td><a href="https://github.com/masarray/sc220-live">Public source code</a> · AGPL-3.0-only</td></tr>
     </tbody></table></div>
   </div>
 </section>
@@ -159,7 +160,7 @@
     <span class="guide-eyebrow">SC220 DOWNLOAD FAQ</span>
     <h2>Questions people ask before downloading.</h2>
     <details><summary>Where is the official SC220 Live download?</summary><p>Use this page or GitHub Releases at <strong>masarray/sc220-download</strong>. Public releases include a SHA-256 checksum and manifest for verification.</p></details>
-    <details><summary>Is SC220 Live free to download?</summary><p>Yes. The installer can be downloaded without a credit card. Full creative control is available for 365 days; core audio functions continue after that period.</p></details>
+    <details><summary>Is SC220 Live free to download?</summary><p>Free and open source under GNU AGPL-3.0-only. All host controls are available without activation or expiry. ArSonEQ, ArSonComp and ArSonVerb are included; Smart Enhancer requires a separately installed compatible ArSonKuPik plugin. <a href="https://github.com/masarray/sc220-live">Public source code</a>.</p></details>
     <details><summary>Is this a Recording Tech SC220 driver?</summary><p>No. SC220 Live is a Windows mixer and audio console; a hardware driver, if required, is a separate component.</p></details>
     <details><summary>Do I have to use VB-CABLE?</summary><p>Not always. VB-CABLE is a common virtual route for sending the final mix to broadcasting software.</p></details>
   </div>

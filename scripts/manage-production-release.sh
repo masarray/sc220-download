@@ -256,6 +256,12 @@ rollback_release() {
     }' \
     > latest.json
 
+  # Restore legacy product copy on rollback from the FOSS transition.
+  if [[ "$tag" == "v0.1.3" && "$previous_tag" == "v0.1.2" ]]; then
+    git restore --source=3e4ce66db05a36d647b1d19c0e5b4afa522b0129 -- index.html en/index.html download/index.html en/download/index.html README.md README.id.md app.js
+    python3 scripts/sync-release-metadata.py
+    git add index.html en/index.html download/index.html en/download/index.html README.md README.id.md app.js scripts/build-static-site.sh
+  fi
   git diff --check
   git config user.name github-actions[bot]
   git config user.email 41898282+github-actions[bot]@users.noreply.github.com

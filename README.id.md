@@ -20,12 +20,12 @@
 
 ## Apa itu SC220 Live?
 
-SC220 Live adalah aplikasi audio native Windows yang menyatukan jalur live streaming ke dalam satu workspace yang jelas. Aplikasi ini menggabungkan audio dari **Recording Tech SC220** dan playback Windows, memprosesnya melalui **ASK-P Signature**, menyediakan meter serta kontrol level, lalu mengirim hasil mix menuju aplikasi streaming melalui jalur audio Windows yang kompatibel.
+SC220 Live adalah aplikasi audio native Windows yang menyatukan jalur live streaming ke dalam satu workspace yang jelas. Aplikasi ini menggabungkan audio dari **Recording Tech SC220** dan playback Windows, memprosesnya melalui **optional external Smart Enhancer**, menyediakan meter serta kontrol level, lalu mengirim hasil mix menuju aplikasi streaming melalui jalur audio Windows yang kompatibel.
 
 SC220 Live ditujukan untuk kreator, pengguna karaoke, pengajar, musisi, reviewer, dan host live yang membutuhkan cara lebih mudah untuk menyiapkan audio bersih menuju **OBS Studio** atau **TikTok Live Studio**.
 
 > [!IMPORTANT]
-> Repository ini adalah pusat distribusi dan dokumentasi publik resmi. Source code aplikasi, source DSP proprietary, material signing, infrastruktur build privat, dan credential tidak dipublikasikan di sini.
+> Pusat distribusi resmi host AGPL-3.0-only. [Kode sumber aplikasi publik](https://github.com/masarray/sc220-live); corresponding source host dan sibling VST3 tersedia bersama rilis v0.1.3. Tanpa aktivasi, pembelian, atau kedaluwarsa.
 
 ## Rilis stabil saat ini
 
@@ -47,11 +47,11 @@ Lihat [RELEASE_NOTES_v0.1.2.md](RELEASE_NOTES_v0.1.2.md) untuk perubahan, instal
 ## Kemampuan utama
 
 - Menggabungkan input Recording Tech SC220 dan audio Windows/PC secara independen.
-- Membentuk karakter suara melalui pemrosesan ASK-P Signature.
+- Bentuk karakter suara dengan VST3 EQ, compressor dan reverb AGPL; Smart Enhancer memerlukan ArSonKuPik kompatibel terpisah.
 - Memantau input, output, peak, loudness, dan aktivitas stereo sebelum live.
 - Menurunkan audio PC secara otomatis ketika host berbicara melalui fungsi ducking.
 - Mengirim hasil akhir menuju OBS Studio atau TikTok Live Studio.
-- Menjaga kontrol audio inti tetap aktif setelah masa full control 365 hari.
+- Semua kontrol host tersedia tanpa aktivasi dan kedaluwarsa. Termasuk ArSonEQ, ArSonComp dan ArSonVerb.
 - Menyediakan installer Windows versioned dengan SHA-256 dan manifest verifikasi.
 
 ## Alur sinyal
@@ -62,7 +62,7 @@ flowchart LR
     K[Opsional karaoke processor] --> B
     C[Audio Windows / PC] --> D[SC220 Live]
     B --> D
-    D --> E[ASK-P Signature + meter + ducking]
+    D --> E[VST3 FX + meter + ducking]
     E --> F[Output audio virtual]
     F --> G[OBS Studio / TikTok Live Studio]
 ```
@@ -119,8 +119,8 @@ Repository publik ini memuat:
 
 Repository ini tidak memuat:
 
-- Source code aplikasi atau debug symbol.
-- Source implementasi DSP proprietary.
+- Debug symbol (kode sumber aplikasi publik ditautkan di atas).
+- Implementasi proprietary ArSonKuPik yang berlisensi terpisah (tidak dibundel).
 - API credential, signing key, sertifikat, atau secret.
 - Infrastruktur CI/CD dan release privat.
 
